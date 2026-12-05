@@ -88,11 +88,13 @@ function random() {
   seed = (seed * 1664525 + 1013904223) >>> 0;
   return seed / 4294967296;
 }
+const grassPositions: THREE.Vector3[] = [];
 for (let i = 0; i < 310; i++) {
   const side = random() > 0.5 ? 1 : -1;
   const x = side * (2.55 + random() * 2.6);
   const z = 5 - random() * 27;
   const y = -0.2 + random() * 0.04;
+  grassPositions.push(new THREE.Vector3(x, y, z));
 }
 const grassGroup = new THREE.Group();
 for (const p of grassPositions) {
@@ -270,7 +272,6 @@ resize();
 class AmbientWater {
   private context?: AudioContext;
   private master?: GainNode;
-  private source?: AudioBufferSourceNode;
   private started = false;
 
   async start() {
@@ -320,7 +321,6 @@ class AmbientWater {
     bodyGain.connect(master);
     mainGain.connect(master);
     source.start();
-    this.source = source;
     this.started = true;
     await context.resume();
   }
