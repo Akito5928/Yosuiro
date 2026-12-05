@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Noto+Sans+JP:wght@300;400;500&display=swap');
+
+:root {
+  color-scheme: dark;
+  font-family: 'Noto Sans JP', sans-serif;
+  background: #182522;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* { box-sizing: border-box; }
+html, body, #app { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+body { user-select: none; }
+#app { position: relative; background: #263d38; }
+#scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.vignette {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(16,27,25,.08), transparent 28%, transparent 70%, rgba(12,22,20,.22)),
+              radial-gradient(ellipse at center, transparent 48%, rgba(12,22,20,.22) 100%);
+}
+.entry {
+  position: absolute; inset: 0; z-index: 3; display: grid; place-items: center;
+  background: linear-gradient(180deg, rgba(15,27,25,.25), rgba(15,27,25,.40));
+  backdrop-filter: blur(1.5px);
+  transition: opacity 1s ease, backdrop-filter 1s ease;
+}
+.entry.leaving { opacity: 0; pointer-events: none; backdrop-filter: blur(0); }
+.entry-copy { text-align: center; padding: 32px; transform: translateY(-2vh); }
+.wordmark {
+  font-family: 'DM Sans', sans-serif; font-size: clamp(42px, 7vw, 76px);
+  font-weight: 400; letter-spacing: .16em; margin: 0 0 18px;
+  color: rgba(245,245,231,.94); text-shadow: 0 2px 22px rgba(0,0,0,.25);
+}
+.tagline { font-size: clamp(12px, 1.5vw, 15px); font-weight: 300; letter-spacing: .17em; color: rgba(244,245,232,.88); margin: 0 0 46px; }
+.enter-button {
+  border: 1px solid rgba(240,244,230,.58); color: #f0f2e8; background: rgba(20,37,33,.18);
+  padding: 12px 42px; border-radius: 2px; letter-spacing: .2em; font: inherit; font-size: 13px;
+  cursor: pointer; transition: background .25s, border-color .25s;
+}
+.enter-button:hover { background: rgba(240,244,230,.13); border-color: rgba(255,255,245,.9); }
+.hint { margin: 15px 0 0; color: rgba(238,242,229,.58); font-size: 10px; letter-spacing: .08em; }
+.controls {
+  position: absolute; z-index: 4; right: max(24px, env(safe-area-inset-right)); bottom: max(22px, env(safe-area-inset-bottom));
+  display: flex; align-items: center; gap: 16px; padding: 10px 13px;
+  border: 1px solid rgba(238,244,232,.18); background: rgba(19,31,28,.42);
+  backdrop-filter: blur(14px); opacity: 0; transform: translateY(5px); pointer-events: none;
+  transition: opacity .35s, transform .35s;
+}
+.controls.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+.control-button {
+  background: transparent; border: 0; color: rgba(244,245,234,.85); cursor: pointer;
+  font: inherit; font-size: 11px; letter-spacing: .08em; padding: 5px 3px;
+}
+.control-button:hover { color: white; }
+.volume-control { display: flex; align-items: center; gap: 9px; color: rgba(244,245,234,.68); font-size: 10px; }
+.volume-control input { width: 76px; accent-color: #c4d0b9; cursor: pointer; }
+.signature {
+  position: absolute; z-index: 2; left: 24px; bottom: 22px; color: rgba(241,244,231,.42);
+  font: 9px 'DM Sans', sans-serif; letter-spacing: .2em; pointer-events: none;
+}
+.error {
+  position: absolute; z-index: 10; inset: auto 20px 20px; padding: 16px;
+  background: #3b211e; color: #fff; font-size: 13px;
+}
+.debug-panel {
+  position: absolute; z-index: 8; top: 18px; left: 18px; display: grid; gap: 12px;
+  width: 230px; padding: 16px; color: #e9eee3; background: rgba(16,27,24,.88);
+  border: 1px solid rgba(230,240,220,.22); font-size: 11px; backdrop-filter: blur(12px);
+}
+.debug-panel strong { font-weight: 500; letter-spacing: .08em; }
+.debug-panel label { display: grid; gap: 5px; }
+.debug-panel input { width: 100%; accent-color: #c4d0b9; }
+.debug-panel small { color: rgba(235,240,225,.5); }
+@media (max-width: 600px) {
+  .controls { left: 50%; right: auto; transform: translate(-50%, 5px); gap: 12px; white-space: nowrap; }
+  .controls.visible { transform: translate(-50%, 0); }
+  .volume-control input { width: 58px; }
+  .signature { left: 14px; bottom: 15px; font-size: 8px; }
+}
